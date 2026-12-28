@@ -179,14 +179,22 @@ const tree=(x,y,s=1,fruit="")=>`<g ${S}><rect x="${x-9*s}" y="${y}" width="${18*
  <circle cx="${x+34*s}" cy="${y-8*s}" r="${30*s}" fill="#43a047"/>${
  fruit?[[-22,-48],[18,-62],[30,-18],[-34,-14],[0,-26]].map(p=>
   `<circle cx="${x+p[0]*s}" cy="${y+p[1]*s}" r="${9*s}" fill="${fruit}"/>`).join(""):""}</g>`;
-const house=(x,y,w=150,h=105,wall="#fff3d6",roof="#e05252")=>`<g ${S}>
- <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${wall}"/>
- <path d="M${x-16} ${y+6} L${x+w/2} ${y-58} L${x+w+16} ${y+6} z" fill="${roof}"/>
- <rect x="${x+w/2-20}" y="${y+h-58}" width="40" height="58" rx="16" fill="#8d5524"/>
- <circle cx="${x+w/2+11}" cy="${y+h-28}" r="4" fill="#ffd93d"/>
- <rect x="${x+16}" y="${y+24}" width="38" height="38" rx="6" fill="#bae6fd"/>
- <rect x="${x+w-54}" y="${y+24}" width="38" height="38" rx="6" fill="#bae6fd"/>
- <line x1="${x+35}" y1="${y+24}" x2="${x+35}" y2="${y+62}"/><line x1="${x+w-35}" y1="${y+24}" x2="${x+w-35}" y2="${y+62}"/></g>`;
+const house=(x,y,w=150,h=105,wall="#fff8ec",roof="#4a4a52")=>`<g ${S}>
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${wall}"/>
+ <path d="M${x-22} ${y+10} Q${x+w/2} ${y-66} ${x+w+22} ${y+10} Q${x+w/2} ${y-16} ${x-22} ${y+10} z" fill="${roof}"/>
+ <path d="M${x-10} ${y-2} Q${x+w/2} ${y-38} ${x+w+10} ${y-2}" fill="none" stroke="#6b7280" stroke-width="4"/>
+ <rect x="${x+10}" y="${y+8}" width="10" height="${h-8}" fill="#8a4b2a"/><rect x="${x+w-20}" y="${y+8}" width="10" height="${h-8}" fill="#8a4b2a"/>
+ <rect x="${x+w/2-22}" y="${y+h-62}" width="44" height="62" fill="#f3e5c8"/>
+ <path d="M${x+w/2-22} ${y+h-42} h44 M${x+w/2-22} ${y+h-22} h44 M${x+w/2} ${y+h-62} v62" stroke="#8a4b2a" stroke-width="3" fill="none"/>
+ <rect x="${x+24}" y="${y+22}" width="34" height="38" fill="#f3e5c8"/>
+ <path d="M${x+24} ${y+35} h34 M${x+24} ${y+48} h34 M${x+41} ${y+22} v38" stroke="#8a4b2a" stroke-width="3" fill="none"/>
+ <rect x="${x+w-58}" y="${y+22}" width="34" height="38" fill="#f3e5c8"/>
+ <path d="M${x+w-58} ${y+35} h34 M${x+w-58} ${y+48} h34 M${x+w-41} ${y+22} v38" stroke="#8a4b2a" stroke-width="3" fill="none"/>
+ <rect x="${x-6}" y="${y+h-10}" width="${w+12}" height="12" rx="4" fill="#c99a5b"/></g>`;
+const jangdok=(x,y)=>`<g ${S}><rect x="${x-34}" y="${y+18}" width="76" height="9" rx="3" fill="#b08968"/>
+ <path d="M${x-26} ${y+18} q-7 -22 5 -29 h14 q12 7 5 29z" fill="#8a4b2a"/><ellipse cx="${x-14}" cy="${y-12}" rx="11" ry="4" fill="#5d3319"/>
+ <path d="M${x+4} ${y+18} q-5 -17 4 -23 h11 q9 6 4 23z" fill="#a05a33"/><ellipse cx="${x+13}" cy="${y-6}" rx="9" ry="4" fill="#5d3319"/>
+ <path d="M${x+24} ${y+18} q-4 -12 3 -16 h9 q7 4 3 16z" fill="#7c4226"/><ellipse cx="${x+31}" cy="${y+1}" rx="8" ry="3" fill="#5d3319"/></g>`;
 const fence=(x,y,w)=>`<g ${S} fill="#d9a05b">${Array.from({length:Math.floor(w/34)},(_,i)=>
  `<rect x="${x+i*34}" y="${y}" width="20" height="52" rx="8"/>`).join("")}
  <rect x="${x-4}" y="${y+14}" width="${w}" height="10" fill="#b97e35"/><rect x="${x-4}" y="${y+34}" width="${w}" height="10" fill="#b97e35"/></g>`;
@@ -243,7 +251,7 @@ function baseScene(kind){
   <rect width="400" height="250" fill="url(#g${kind})"/>`;
  if(kind==="farm")return sky("#aee3ff","#eaf7ff")+`
   <rect y="178" width="400" height="72" fill="#8fd07a"/>${house(118,86,164,96)}
-  ${tree(52,128,.95)}${fence(252,168,140)}
+  ${tree(52,128,.95)}${fence(252,168,140)}${jangdok(238,196)}
   <path d="M168 250 L196 182 L226 182 L262 250 z" fill="#e8cf9f" stroke="#c9a86a" stroke-width="3"/>`;
  if(kind==="kitchen")return `<rect width="400" height="250" fill="#fff1d6"/>
   <rect y="188" width="400" height="62" fill="#e7b98a"/>
@@ -278,7 +286,7 @@ function baseScene(kind){
  if(kind==="school")return sky("#aee3ff","#eaf7ff")+`
   <rect y="186" width="400" height="64" fill="#a7d98d"/>
   <g ${S}><rect x="86" y="76" width="228" height="112" rx="10" fill="#fff3d6"/>
-  <path d="M70 82 L200 26 L330 82 z" fill="#e05252"/>
+  <path d="M62 86 Q200 8 338 86 Q200 44 62 86 z" fill="#4a4a52"/>
   <rect x="178" y="132" width="44" height="56" rx="18" fill="#8d5524"/>
   ${[104,146,238,280].map(x=>`<rect x="${x}" y="98" width="30" height="34" rx="5" fill="#bae6fd"/>`).join("")}
   <line x1="200" y1="26" x2="200" y2="-2" stroke-width="6"/></g>${tree(48,142,.85)}${tree(356,142,.85)}`;
